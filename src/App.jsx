@@ -2,12 +2,23 @@ import { useState } from 'react'
 
 
 function App(){
-  const [userMove,setUserMove]=useState("Paper");
-  const [computerMove,setComputerMove]=useState("Rock");
+  const [userMove,setUserMove]=useState("u");
+  const [computerMove,setComputerMove]=useState("c");
   const [result,setResult]=useState("");
   const [rounds,setRounds]=useState(0);
 
-  let emojisData={"Rock":"🪨","Paper":"📄","Scissor":"✂️"}
+  let emojisData={"Rock":"🪨","Paper":"📄","Scissor":"✂️","u":"🤛","c":"🤜"}
+
+  function generateComputerMove(){
+    let value=Math.random()
+    if(value<0.33){
+      return "Rock"
+    }else if(value<0.67){
+      return "Paper"
+    }else{
+      return "Scissor"
+    }
+  }
 
   function handleClick(move){
     setUserMove(move)
@@ -21,16 +32,7 @@ function App(){
     setRounds(rounds+1)
   }
 
-  function generateComputerMove(){
-    let value=Math.random()
-    if(value<0.33){
-      return "Rock"
-    }else if(value<0.67){
-      return "Paper"
-    }else{
-      return "Scissor"
-    }
-  }
+  
 
   function getResult(user,comp){
     if(user===comp){
@@ -47,8 +49,8 @@ function App(){
   }
 
   function handleReset(){
-    setUserMove("Paper")
-    setComputerMove("Rock")
+    setUserMove("u")
+    setComputerMove("c")
     setResult("")
     setRounds(0)
   }
